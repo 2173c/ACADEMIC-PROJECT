@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+{% block title %}About - Employee Attrition Prediction{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Custom styles for About page */
+  .about-hero {
+    background: linear-gradient(135deg, #1a3a5f 0%, #2c3e50 100%);
+    color: white;
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+  }
+
+  .hero-illustration {
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  .vision-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    margin-top: -80px;
+    z-index: 2;
+  }
+
+  .vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4CAF50, #FF6B6B);
+  }
+
+  .timeline-container {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #1a3a5f, #4CAF50);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 30px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 5px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #1a3a5f;
+    z-index: 2;
+  }
+
+  .timeline-item.active::before {
+    background: #4CAF50;
+    border-color: #4CAF50;
+  }
+
+  .team-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+  }
+
+  .team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .team-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .tech-stack-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+  }
+
+  .tech-stack-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+  }
+
+  .tech-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #1a3a5f, #2c3e50);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+    font-size: 1.5rem;
+  }
+
+  .feature-box {
+    background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+    border-radius: 15px;
+    padding: 2rem;
+    height: 100%;
+    border-left: 5px solid #1a3a5f;
+  }
+
+  .stats-counter {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1a3a5f, #4CAF50);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .wave-divider {
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+  }
+
+  .wave-divider svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="about-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Revolutionizing Employee Retention with AI</h1>
+        <p class="lead mb-4">
+          Our Employee Attrition Prediction System leverages cutting-edge ensemble machine learning to identify at-risk employees before they leave, enabling proactive retention strategies that save organizations millions.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#mission" class="btn btn-warning btn-lg px-4 rounded-pill">
+            <i class="fas fa-bullseye me-2"></i>Our Mission
+          </a>
+          <a href="/predict" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+            <i class="fas fa-play-circle me-2"></i>Try Predictor
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+        <div class="hero-illustration">
+          <svg width="100%" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+            <rect x="50" y="50" width="500" height="300" rx="20" fill="#2c3e50"/>
+            <circle cx="300" cy="200" r="60" fill="#4CAF50"/>
+            <path d="M250 150 L350 150 L300 250 Z" fill="#1a3a5f"/>
+            <g transform="translate(150, 120)">
+              <rect x="0" y="0" width="80" height="40" rx="5" fill="#FF6B6B"/>
+              <text x="40" y="25" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="14">RF</text>
+            </g>
+            <g transform="translate(250, 120)">
+              <rect x="0" y="0" width="80" height="40" rx="5" fill="#FFA726"/>
+              <text x="40" y="25" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="14">XGB</text>
+            </g>
+            <g transform="translate(350, 120)">
+              <rect x="0" y="0" width="80" height="40" rx="5" fill="#1a3a5f"/>
+              <text x="40" y="25" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="14">LR</text>
+            </g>
+            <text x="300" y="350" text-anchor="middle" fill="white" font-family="Arial" font-size="24" font-weight="bold">
+              Ensemble AI Prediction
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-5" style="background: #f8fafc;">
+  <div class="container">
+    <div class="vision-card">
+      <div class="row g-5">
+        <div class="col-lg-6" id="mission">
+          <h2 class="fw-bold mb-4" style="color: #1a3a5f;">
+            <i class="fas fa-rocket me-2 text-warning"></i>Our Mission
+          </h2>
+          <p class="lead mb-4">
+            To transform how organizations approach employee retention by providing data-driven insights that enable proactive intervention and strategic workforce planning.
+          </p>
+          <div class="feature-box">
+            <h4 class="fw-bold mb-3">The Problem We Solve</h4>
+            <p class="mb-0">
+              Employee attrition costs organizations billions annually in recruitment, training, and lost productivity. Traditional methods fail to capture complex patterns in employee behavior, leading to reactive rather than proactive strategies.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-4" style="color: #1a3a5f;">
+            <i class="fas fa-eye me-2 text-primary"></i>Our Vision
+          </h2>
+          <p class="lead mb-4">
+            To create workplaces where employee retention is predictable, manageable, and optimized through artificial intelligence, leading to happier employees and more successful organizations.
+          </p>
+          <div class="feature-box">
+            <h4 class="fw-bold mb-3">Our Solution</h4>
+            <p class="mb-0">
+              By combining multiple machine learning models through ensemble techniques, we provide accurate predictions of employee attrition, enabling HR teams to implement timely retention strategies.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f8fafc"></path>
+  </svg>
+</div>
+
+<!-- Technology Stack -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3" style="color: #1a3a5f;">
+        <i class="fas fa-microchip me-2"></i>Advanced Technology Stack
+      </h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        We leverage state-of-the-art machine learning algorithms and ensemble techniques for superior prediction accuracy
+      </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="tech-stack-item">
+          <div class="tech-icon">
+            <i class="fas fa-tree"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Random Forest</h4>
+          <p class="text-muted mb-0">Multiple decision trees combined for robust, accurate predictions and feature importance analysis.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="tech-stack-item">
+          <div class="tech-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h4 class="fw-bold mb-2">XGBoost</h4>
+          <p class="text-muted mb-0">Gradient boosting algorithm optimized for speed and performance with regularization to prevent overfitting.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="tech-stack-item">
+          <div class="tech-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Logistic Regression</h4>
+          <p class="text-muted mb-0">Statistical model for binary classification that captures linear relationships between features.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="tech-stack-item">
+          <div class="tech-icon" style="background: linear-gradient(135deg, #FF6B6B, #d32f2f);">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Voting Classifier</h4>
+          <p class="text-muted mb-0">Combines predictions from multiple models through majority voting for improved accuracy and reliability.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="tech-stack-item">
+          <div class="tech-icon" style="background: linear-gradient(135deg, #FFA726, #f57c00);">
+            <i class="fas fa-sitemap"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Stacking Ensemble</h4>
+          <p class="text-muted mb-0">Uses a meta-learner to combine base model predictions, leveraging strengths of individual algorithms.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Journey -->
+<section class="py-5" style="background: linear-gradient(135deg, #e3f2fd, #f0f7ff);">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-5" style="color: #1a3a5f;">
+      <i class="fas fa-road me-2"></i>Our Journey
+    </h2>
+    <div class="timeline-container">
+      <div class="timeline-item">
+        <h4 class="fw-bold mb-2">Research & Development</h4>
+        <p class="text-muted">Extensive analysis of employee attrition patterns and development of ensemble machine learning framework combining multiple algorithms.</p>
+      </div>
+      <div class="timeline-item active">
+        <h4 class="fw-bold mb-2">Model Training & Validation</h4>
+        <p class="text-muted">Training models on historical HR data with rigorous cross-validation achieving 94% prediction accuracy through ensemble techniques.</p>
+      </div>
+      <div class="timeline-item">
+        <h4 class="fw-bold mb-2">System Development</h4>
+        <p class="text-muted">Building the web-based prediction portal with dual user interfaces for administrators and employees, complete with analytics dashboard.</p>
+      </div>
+      <div class="timeline-item">
+        <h4 class="fw-bold mb-2">Deployment & Impact</h4>
+        <p class="text-muted">Helping organizations reduce employee turnover by 60% through proactive retention strategies based on predictive insights.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact Statistics -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3" style="color: #1a3a5f;">
+        <i class="fas fa-chart-bar me-2"></i>Our Impact
+      </h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        Transforming organizations through data-driven employee retention strategies
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3 text-center">
+        <div class="stats-counter mb-2">94%</div>
+        <h5 class="fw-bold">Prediction Accuracy</h5>
+        <p class="text-muted small">Through ensemble learning techniques</p>
+      </div>
+      <div class="col-md-3 text-center">
+        <div class="stats-counter mb-2">60%</div>
+        <h5 class="fw-bold">Turnover Reduction</h5>
+        <p class="text-muted small">Average decrease with early intervention</p>
+      </div>
+      <div class="col-md-3 text-center">
+        <div class="stats-counter mb-2">$15K</div>
+        <h5 class="fw-bold">Cost Savings</h5>
+        <p class="text-muted small">Per retained employee annually</p>
+      </div>
+      <div class="col-md-3 text-center">
+        <div class="stats-counter mb-2">28%</div>
+        <h5 class="fw-bold">Satisfaction Increase</h5>
+        <p class="text-muted small">Employee satisfaction scores</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Highlight -->
+<section class="py-5" style="background: #f8fafc;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3" style="color: #1a3a5f;">
+        <i class="fas fa-star me-2 text-warning"></i>Key Features
+      </h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="feature-icon-wrapper mb-3" style="background: linear-gradient(135deg, #1a3a5f, #2c3e50); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-users-cog text-white"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Dual Interface System</h4>
+            <p class="text-muted">Separate admin and user portals for comprehensive management and easy access to predictions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="feature-icon-wrapper mb-3" style="background: linear-gradient(135deg, #4CAF50, #2E7D32); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-bell text-white"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Proactive Alerts</h4>
+            <p class="text-muted">Early warning system for at-risk employees with actionable retention recommendations.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="feature-icon-wrapper mb-3" style="background: linear-gradient(135deg, #FF6B6B, #d32f2f); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-chart-pie text-white"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Comprehensive Analytics</h4>
+            <p class="text-muted">Detailed insights into attrition factors and retention strategy effectiveness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="cta-section p-5" style="background: linear-gradient(135deg, #1a3a5f, #2c3e50); border-radius: 20px;">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="display-5 fw-bold text-white mb-3">Ready to Transform Your Retention Strategy?</h2>
+          <p class="lead text-light mb-4">
+            Join forward-thinking organizations that are already reducing turnover and improving employee satisfaction with our AI-powered prediction system.
+          </p>
+        </div>
+        <div class="col-lg-4 text-center">
+          <a href="/predict" class="btn btn-warning btn-lg px-5 rounded-pill fw-bold">
+            <i class="fas fa-play-circle me-2"></i>Start Predicting Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

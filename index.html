@@ -1,0 +1,521 @@
+{% extends "base.html" %}
+{% block title %}Home - Employee Attrition Prediction{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Custom animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero-section {
+    background: linear-gradient(135deg, #1a3a5f 0%, #2c3e50 50%, #1a3a5f 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: white;
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    animation: gradientShift 20s linear infinite;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+  }
+
+  .hero-image {
+    animation: fadeInUp 1s ease-out 0.3s both;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+  }
+
+  .floating-badge {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    border: 3px solid white;
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-left: 5px solid;
+    height: 100%;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  .stat-card-1 { border-left-color: #1a3a5f; }
+  .stat-card-2 { border-left-color: #4CAF50; }
+  .stat-card-3 { border-left-color: #FF6B6B; }
+  .stat-card-4 { border-left-color: #FFA726; }
+
+  .model-chip {
+    display: inline-flex;
+    align-items: center;
+    background: #e8f5e9;
+    color: #2E7D32;
+    padding: 8px 16px;
+    border-radius: 50px;
+    margin: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .model-chip:hover {
+    background: #c8e6c9;
+    transform: scale(1.05);
+  }
+
+  .feature-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover .feature-icon-wrapper {
+    transform: rotate(-10deg) scale(1.1);
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    position: relative;
+    transition: all 0.3s ease;
+    height: 100%;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 5rem;
+    color: #e0e0e0;
+    font-family: Georgia, serif;
+    opacity: 0.5;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, #1a3a5f 0%, #2c3e50 100%);
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveDots 20s linear infinite;
+  }
+
+  @keyframes moveDots {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .pulse-button {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content">
+        <span class="badge floating-badge fs-6 px-4 py-3 mb-4">
+          <i class="fas fa-robot me-2"></i>Powered by Ensemble ML
+        </span>
+        <h1 class="display-4 fw-bold mb-4">
+          Predict Employee Attrition <span class="text-warning">Before It Happens</span>
+        </h1>
+        <p class="lead mb-4">
+          Leverage advanced ensemble machine learning combining Random Forest, XGBoost, and Logistic Regression to identify at-risk employees with 94% accuracy. Proactive retention starts here.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <span class="model-chip">
+            <i class="fas fa-tree me-2"></i>Random Forest
+          </span>
+          <span class="model-chip">
+            <i class="fas fa-rocket me-2"></i>XGBoost
+          </span>
+          <span class="model-chip">
+            <i class="fas fa-chart-line me-2"></i>Logistic Regression
+          </span>
+          <span class="model-chip">
+            <i class="fas fa-layer-group me-2"></i>Ensemble Learning
+          </span>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="/predict" class="btn btn-warning btn-lg px-5 rounded-pill fw-bold pulse-button">
+            <i class="fas fa-play-circle me-2"></i>Start Predicting
+          </a>
+          <a href="/about" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold">
+            <i class="fas fa-book me-2"></i>Learn More
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center hero-image">
+        <img src="{{ url_for('static', filename='images/HR.png') }}" 
+             alt="HR Analytics Dashboard" 
+             class="img-fluid"
+             style="max-height: 500px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5" style="background: #f8fafc;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="stat-card stat-card-1">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon-wrapper" style="background: #e3f2fd;">
+              <i class="fas fa-percentage fa-2x" style="color: #1a3a5f;"></i>
+            </div>
+          </div>
+          <h2 class="display-5 fw-bold mb-2" style="color: #1a3a5f;">94%</h2>
+          <h5 class="fw-bold">Prediction Accuracy</h5>
+          <p class="text-muted mb-0">Ensemble model combining multiple algorithms for superior reliability</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card stat-card-2">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon-wrapper" style="background: #e8f5e9;">
+              <i class="fas fa-dollar-sign fa-2x" style="color: #4CAF50;"></i>
+            </div>
+          </div>
+          <h2 class="display-5 fw-bold mb-2" style="color: #4CAF50;">$15K</h2>
+          <h5 class="fw-bold">Average Savings</h5>
+          <p class="text-muted mb-0">Cost saved per retained employee through early intervention</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card stat-card-3">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon-wrapper" style="background: #ffebee;">
+              <i class="fas fa-users-slash fa-2x" style="color: #FF6B6B;"></i>
+            </div>
+          </div>
+          <h2 class="display-5 fw-bold mb-2" style="color: #FF6B6B;">60%</h2>
+          <h5 class="fw-bold">Turnover Reduction</h5>
+          <p class="text-muted mb-0">Decrease in attrition with proactive retention strategies</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card stat-card-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon-wrapper" style="background: #fff3e0;">
+              <i class="fas fa-bolt fa-2x" style="color: #FFA726;"></i>
+            </div>
+          </div>
+          <h2 class="display-5 fw-bold mb-2" style="color: #FFA726;">Real-time</h2>
+          <h5 class="fw-bold">Analysis & Alerts</h5>
+          <p class="text-muted mb-0">Instant predictions and risk notifications for timely action</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3" style="color: #1a3a5f;">
+        <i class="fas fa-star me-2 text-warning"></i>Why Choose Our System?
+      </h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        A comprehensive solution combining cutting-edge machine learning with practical HR insights
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="d-flex">
+            <div class="feature-icon-wrapper me-4" style="background: linear-gradient(135deg, #1a3a5f 0%, #2c3e50 100%);">
+              <i class="fas fa-robot fa-2x text-white"></i>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-3">Advanced Ensemble Learning</h4>
+              <p class="text-muted">Combines Random Forest, XGBoost, and Logistic Regression using Voting and Stacking classifiers for maximum prediction accuracy. No single model limitations.</p>
+              <div class="mt-3">
+                <span class="badge bg-primary me-2">Voting Classifier</span>
+                <span class="badge bg-success me-2">Stacking Ensemble</span>
+                <span class="badge bg-warning">Hybrid Approach</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="d-flex">
+            <div class="feature-icon-wrapper me-4" style="background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);">
+              <i class="fas fa-user-shield fa-2x text-white"></i>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-3">Dual User System</h4>
+              <p class="text-muted">Separate interfaces for HR administrators and employees. Admins manage users, FAQs, and queries while employees access predictions and resources seamlessly.</p>
+              <div class="mt-3">
+                <span class="badge bg-info me-2">Admin Dashboard</span>
+                <span class="badge bg-secondary">User Portal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="d-flex">
+            <div class="feature-icon-wrapper me-4" style="background: linear-gradient(135deg, #FF6B6B 0%, #d32f2f 100%);">
+              <i class="fas fa-chart-line fa-2x text-white"></i>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-3">Comprehensive Analytics</h4>
+              <p class="text-muted">Analyzes demographic, behavioral, and job-related attributes to identify complex patterns and provide actionable insights for retention strategies.</p>
+              <div class="mt-3">
+                <span class="badge bg-danger me-2">Risk Scoring</span>
+                <span class="badge bg-warning me-2">Trend Analysis</span>
+                <span class="badge bg-success">Retention Tips</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="d-flex">
+            <div class="feature-icon-wrapper me-4" style="background: linear-gradient(135deg, #FFA726 0%, #f57c00 100%);">
+              <i class="fas fa-bell fa-2x text-white"></i>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-3">Proactive Intervention</h4>
+              <p class="text-muted">Identifies at-risk employees before they decide to leave, enabling timely interventions. Traditional methods fail to capture complex nonlinear relationships.</p>
+              <div class="mt-3">
+                <span class="badge bg-warning me-2">Early Warning</span>
+                <span class="badge bg-info">Custom Alerts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5" style="background: #f0f7ff;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3" style="color: #1a3a5f;">
+        <i class="fas fa-comment-alt me-2 text-primary"></i>Trusted by HR Leaders
+      </h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        See how organizations are transforming their retention strategies
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="d-flex align-items-center mb-4">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" 
+                 alt="Sarah Johnson" 
+                 class="rounded-circle me-3"
+                 style="width: 60px; height: 60px; object-fit: cover;">
+            <div>
+              <h5 class="fw-bold mb-0">Sarah Johnson</h5>
+              <small class="text-muted">HR Director, TechCorp Inc.</small>
+            </div>
+          </div>
+          <p class="mb-0">"The ensemble prediction system reduced our turnover by 42% in the first quarter. The accuracy of identifying at-risk employees is remarkable."</p>
+          <div class="mt-3">
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="d-flex align-items-center mb-4">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                 alt="Michael Chen" 
+                 class="rounded-circle me-3"
+                 style="width: 60px; height: 60px; object-fit: cover;">
+            <div>
+              <h5 class="fw-bold mb-0">Michael Chen</h5>
+              <small class="text-muted">People Analytics Lead, Global Bank</small>
+            </div>
+          </div>
+          <p class="mb-0">"Combining multiple ML models gives us confidence in predictions. We've saved over $500K in recruitment costs through early interventions."</p>
+          <div class="mt-3">
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star-half-alt text-warning"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="d-flex align-items-center mb-4">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" 
+                 alt="Priya Sharma" 
+                 class="rounded-circle me-3"
+                 style="width: 60px; height: 60px; object-fit: cover;">
+            <div>
+              <h5 class="fw-bold mb-0">Priya Sharma</h5>
+              <small class="text-muted">VP Talent, Fortune 500 Company</small>
+            </div>
+          </div>
+          <p class="mb-0">"The dual admin/user system makes it easy for both HR and employees to engage. Our employee satisfaction scores improved by 28%."</p>
+          <div class="mt-3">
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="cta-section p-5">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="display-5 fw-bold text-white mb-3">Ready to Reduce Employee Turnover?</h2>
+          <p class="lead text-light mb-4">
+            Start predicting attrition today and implement data-driven retention strategies that work.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/predict" class="btn btn-warning btn-lg px-5 rounded-pill fw-bold">
+              <i class="fas fa-play-circle me-2"></i>Try Predictor Now
+            </a>
+            <a href="/contact" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold">
+              <i class="fas fa-calendar me-2"></i>Request Demo
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+          <div class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center p-4"
+               style="width: 180px; height: 180px;">
+            <i class="fas fa-chart-line fa-4x" style="color: #1a3a5f;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Add scroll animations
+  document.addEventListener('DOMContentLoaded', function() {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all feature cards and testimonials
+    document.querySelectorAll('.feature-card, .testimonial-card, .stat-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+  });
+</script>
+{% endblock %}

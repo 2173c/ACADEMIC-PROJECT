@@ -1,0 +1,82 @@
+{% extends 'admin/Adminbase.html' %}
+
+{% block title %}Manage FAQs{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Manage FAQs</h2>
+
+  {% if msg %}
+    <div class="alert alert-{{ msg_type }} alert-dismissible fade show" role="alert">
+      {{ msg }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endif %}
+
+  <!-- Add New FAQ -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <strong>Add New FAQ</strong>
+    </div>
+    <div class="card-body">
+      <form method="POST">
+        <div class="mb-3">
+          <label for="question" class="form-label">Question</label>
+          <input type="text" class="form-control" id="question" name="question" required>
+        </div>
+        <div class="mb-3">
+          <label for="answer" class="form-label">Answer</label>
+          <textarea class="form-control" id="answer" name="answer" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-plus-circle"></i> Add FAQ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- List of FAQs -->
+  <div class="card">
+    <div class="card-header bg-secondary text-white">
+      <strong>Existing FAQs</strong>
+    </div>
+    <div class="card-body">
+      {% if faqs %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>Created At</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for faq in faqs %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ faq.question }}</td>
+                <td>{{ faq.answer }}</td>
+                <td>{{ faq.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>
+                  <form method="POST" onsubmit="return confirm('Delete this FAQ?');">
+                    <input type="hidden" name="delete_id" value="{{ faq.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                      <i class="bi bi-trash"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted">No FAQs found.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

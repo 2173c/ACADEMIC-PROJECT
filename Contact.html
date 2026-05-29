@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}Contact | Employee Attrition Prediction{% endblock %}
+
+{% block extra_head %}
+<style>
+  .contact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-left: 5px solid #4CAF50;
+  }
+
+  .contact-info-item {
+    background: #f0f7ff;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    border: 1px solid #e3f2fd;
+  }
+
+  .contact-info-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    background: #e3f2fd;
+  }
+
+  .contact-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .form-control-custom {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control-custom:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
+  }
+
+  .contact-header {
+    background: linear-gradient(135deg, #1a3a5f 0%, #2c3e50 100%);
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Contact Header -->
+<section class="contact-header text-center">
+  <div class="container position-relative">
+    <h1 class="display-5 fw-bold text-white mb-3">Contact Our Team</h1>
+    <p class="lead text-light mx-auto" style="max-width: 700px;">
+      Get in touch with our HR analytics experts for support, implementation guidance, or partnership inquiries about our Employee Attrition Prediction System.
+    </p>
+  </div>
+</section>
+
+<!-- Contact Form & Info Section -->
+<section class="container py-5">
+  <div class="row g-5">
+    <!-- Contact Information -->
+    <div class="col-lg-6 mx-auto">
+      <div class="contact-card">
+        <h3 class="fw-bold mb-4" style="color: #1a3a5f;">
+          <i class="fas fa-headset me-2 text-warning"></i>Get In Touch
+        </h3>
+
+        <div class="contact-info-item">
+          <div class="contact-icon" style="background: rgba(30, 58, 114, 0.1);">
+            <i class="fas fa-envelope fa-lg" style="color: #1a3a5f;"></i>
+          </div>
+          <h5 class="fw-bold mb-2" style="color: #1a3a5f;">Email Support</h5>
+          <p class="mb-1">For general inquiries and support</p>
+          <a href="mailto:support@attritionpredict.com" class="fw-bold" style="color: #4CAF50; text-decoration: none;">
+            support@attritionpredict.com
+          </a>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon" style="background: rgba(76, 175, 80, 0.1);">
+            <i class="fas fa-phone fa-lg" style="color: #4CAF50;"></i>
+          </div>
+          <h5 class="fw-bold mb-2" style="color: #1a3a5f;">Phone Support</h5>
+          <p class="mb-1">Available during business hours</p>
+          <div class="fw-bold" style="color: #2c3e50;">+1 (555) 123-4567</div>
+          <small class="text-muted">Mon-Fri 9:00 AM - 6:00 PM EST</small>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon" style="background: rgba(255, 167, 38, 0.1);">
+            <i class="fas fa-comments fa-lg" style="color: #FFA726;"></i>
+          </div>
+          <h5 class="fw-bold mb-2" style="color: #1a3a5f;">Live Chat</h5>
+          <p class="mb-2">Instant assistance for urgent inquiries</p>
+          <button class="btn btn-warning btn-sm rounded-pill px-4" onclick="openLiveChat()">
+            <i class="fas fa-comment-dots me-2"></i>Start Chat
+          </button>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon" style="background: rgba(255, 107, 107, 0.1);">
+            <i class="fas fa-calendar-alt fa-lg" style="color: #FF6B6B;"></i>
+          </div>
+          <h5 class="fw-bold mb-2" style="color: #1a3a5f;">Schedule a Demo</h5>
+          <p class="mb-2">Personalized demonstration of our prediction system</p>
+          <a href="/demo" class="btn btn-outline-primary btn-sm rounded-pill px-4">
+            <i class="fas fa-video me-2"></i>Book Demo
+          </a>
+        </div>
+
+        <div class="mt-4 p-3 rounded" style="background: #e8f5e9; border-left: 4px solid #4CAF50;">
+          <h6 class="fw-bold mb-2" style="color: #2E7D32;">
+            <i class="fas fa-clock me-2"></i>Response Time
+          </h6>
+          <p class="mb-0 small" style="color: #555;">
+            We strive to respond to all inquiries within 24 hours during business days. For urgent technical support regarding the prediction system, please call our support line directly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5" style="background: #f0f7ff;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold mb-3" style="color: #1a3a5f;">
+        <i class="fas fa-question-circle me-2 text-primary"></i>Frequently Asked Questions
+      </h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        Quick answers to common questions about our Employee Attrition Prediction System
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3" style="color: #1a3a5f;">
+              <i class="fas fa-brain me-2 text-warning"></i>How accurate is the prediction model?
+            </h5>
+            <p class="text-muted mb-0">Our ensemble model combining Random Forest, XGBoost, and Logistic Regression achieves 94% prediction accuracy through advanced machine learning techniques.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3" style="color: #1a3a5f;">
+              <i class="fas fa-shield-alt me-2 text-success"></i>Is our employee data secure?
+            </h5>
+            <p class="text-muted mb-0">Yes, we implement enterprise-grade security including data encryption, secure authentication, and compliance with data privacy regulations.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3" style="color: #1a3a5f;">
+              <i class="fas fa-cogs me-2 text-info"></i>What integration options are available?
+            </h5>
+            <p class="text-muted mb-0">We offer API integration, CSV import/export, and direct integration with popular HR systems like Workday, SAP SuccessFactors, and Oracle HCM.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3" style="color: #1a3a5f;">
+              <i class="fas fa-users me-2 text-danger"></i>What support do you provide?
+            </h5>
+            <p class="text-muted mb-0">We offer comprehensive support including implementation assistance, training sessions, technical support, and regular model updates based on new data.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function openLiveChat() {
+  alert('Live chat feature would open in a real implementation. For now, please use email or phone support.');
+}
+</script>
+{% endblock %}

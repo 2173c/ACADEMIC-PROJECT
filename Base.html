@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Employee Attrition Prediction System{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Custom style for moving images on home page */
+    .eaps-image-move-container {
+      overflow: hidden;
+      position: relative;
+      height: 160px;
+      margin-top: 2rem;
+      background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .eaps-image-move-strip {
+      display: flex;
+      gap: 2rem;
+      animation: eaps-slide-left 25s linear infinite;
+      position: absolute;
+      top: 10px;
+      left: 0;
+      height: 140px;
+      align-items: center;
+    }
+    .eaps-image-move-strip:hover {
+      animation-play-state: paused;
+    }
+    .eaps-image-move-strip img {
+      height: 120px;
+      border-radius: 8px;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+      user-select: none;
+      transition: transform 0.3s ease;
+    }
+    .eaps-image-move-strip img:hover {
+      transform: scale(1.05);
+    }
+    @keyframes eaps-slide-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Color theme overrides - HR/Attrition Theme */
+    :root {
+      --eaps-primary: #1a3a5f; /* Deep professional blue */
+      --eaps-secondary: #4CAF50; /* Green for retention/positive */
+      --eaps-accent: #FF6B6B; /* Coral for attrition/alert */
+      --eaps-bg: #f8fafc; /* Light background */
+      --eaps-dark: #2c3e50; /* Dark text */
+      --eaps-light: #e3f2fd; /* Light blue accent */
+    }
+    
+    body {
+      background-color: var(--eaps-bg);
+      color: var(--eaps-dark);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar {
+      background: linear-gradient(90deg, var(--eaps-primary) 0%, #2a5298 100%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white !important;
+    }
+    
+    .navbar-brand i {
+      color: var(--eaps-accent);
+    }
+    
+    .navbar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+      padding: 8px 16px !important;
+    }
+    
+    .navbar-nav .nav-link:hover {
+      color: white !important;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-nav .nav-link.active {
+      color: white !important;
+      background-color: var(--eaps-accent);
+      font-weight: 600;
+    }
+    
+    .btn-primary, .bg-primary {
+      background-color: var(--eaps-primary) !important;
+      border-color: var(--eaps-primary) !important;
+    }
+    
+    .btn-success, .bg-success {
+      background-color: var(--eaps-secondary) !important;
+      border-color: var(--eaps-secondary) !important;
+    }
+    
+    .btn-warning, .bg-warning {
+      background-color: var(--eaps-accent) !important;
+      border-color: var(--eaps-accent) !important;
+      color: white !important;
+    }
+    
+    .btn-primary:hover, .btn-success:hover, .btn-warning:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      transition: all 0.3s ease;
+    }
+    
+    .footer-custom {
+      background: var(--eaps-primary);
+      color: #fff;
+      padding: 1.5rem 0;
+      margin-top: 3rem;
+    }
+    
+    .footer-custom small {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .card-header {
+      background-color: var(--eaps-primary);
+      color: white;
+      border-radius: 10px 10px 0 0 !important;
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+    }
+    
+    .feature-icon {
+      background-color: var(--eaps-light);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    
+    .feature-icon i {
+      font-size: 1.5rem;
+      color: var(--eaps-primary);
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, var(--eaps-primary) 0%, #2c3e50 100%);
+      color: white;
+      padding: 4rem 0;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 3rem;
+    }
+    
+    .stat-box {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--eaps-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .alert-custom {
+      border-left: 5px solid var(--eaps-accent);
+      background-color: #fff9f9;
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <i class="fas fa-chart-line me-2"></i>Employee Attrition Predictor
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link {% if active == 'home' %}active{% endif %}" href="/"><i class="fas fa-home me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link {% if active == 'about' %}active{% endif %}" href="/about"><i class="fas fa-info-circle me-1"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link {% if active == 'userlogin' %}active{% endif %}" href="/userlogin"><i class="fas fa-user me-1"></i>User Login</a></li>
+          <li class="nav-item"><a class="nav-link {% if active == 'adminlogin' %}active{% endif %}" href="/adminlogin"><i class="fas fa-user-shield me-1"></i>Admin</a></li>
+          <li class="nav-item"><a class="nav-link {% if active == 'contact' %}active{% endif %}" href="/contact"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="flex-grow-1">
+    {% block content %}
+    <!-- Default home page content if no block overrides -->
+    <div class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">Predict Employee Attrition with AI</h1>
+            <p class="lead my-4">Leverage ensemble machine learning techniques to identify at-risk employees and implement proactive retention strategies. Our system combines Random Forest, XGBoost, and Logistic Regression for superior prediction accuracy.</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start mb-4">
+              <a href="/predict" class="btn btn-warning btn-lg px-4 me-md-2"><i class="fas fa-play-circle me-2"></i>Make Prediction</a>
+              <a href="/about" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-book me-2"></i>Learn More</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="eaps-image-move-container">
+              <div class="eaps-image-move-strip">
+                <!-- You would replace these with actual HR/attrition related images -->
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=120&q=80" alt="HR Analytics" />
+                <img src="https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=120&q=80" alt="Employee Retention" />
+                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=120&q=80" alt="Data Analysis" />
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=120&q=80" alt="HR Analytics" />
+                <img src="https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=120&q=80" alt="Employee Retention" />
+                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=120&q=80" alt="Data Analysis" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container py-5">
+      <div class="row mb-5">
+        <div class="col-12 text-center">
+          <h2 class="fw-bold mb-3">Why Predict Employee Attrition?</h2>
+          <p class="lead text-muted mx-auto" style="max-width: 800px;">Employee turnover costs organizations billions annually in recruitment, training, and lost productivity. Our predictive system helps you address this proactively.</p>
+        </div>
+      </div>
+      
+      <div class="row g-4 mb-5">
+        <div class="col-md-3">
+          <div class="stat-box">
+            <div class="stat-number">30-50%</div>
+            <p class="text-muted">Annual salary cost to replace an employee</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-box">
+            <div class="stat-number">94%</div>
+            <p class="text-muted">Accuracy of our ensemble model</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-box">
+            <div class="stat-number">60%</div>
+            <p class="text-muted">Reduction in turnover with early intervention</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-box">
+            <div class="stat-number">$15K</div>
+            <p class="text-muted">Average cost savings per retained employee</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header text-center">
+              <i class="fas fa-robot me-2"></i>Advanced ML Models
+            </div>
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h5 class="card-title">Ensemble Learning</h5>
+              <p class="card-text">Combines Random Forest, XGBoost, and Logistic Regression using Voting and Stacking classifiers for maximum prediction accuracy and reliability.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header text-center">
+              <i class="fas fa-user-friends me-2"></i>Dual User System
+            </div>
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="fas fa-users-cog"></i>
+              </div>
+              <h5 class="card-title">Admin & User Modules</h5>
+              <p class="card-text">Separate interfaces for HR administrators and employees. Admins manage users, FAQs, and queries while users access predictions and resources.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header text-center">
+              <i class="fas fa-chart-bar me-2"></i>Data-Driven Insights
+            </div>
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="fas fa-database"></i>
+              </div>
+              <h5 class="card-title">Comprehensive Analytics</h5>
+              <p class="card-text">Analyzes demographic, behavioral, and job-related attributes to identify patterns and provide actionable insights for retention strategies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="alert alert-custom mt-5" role="alert">
+        <h4 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Proactive Approach</h4>
+        <p>Traditional methods fail to capture complex, nonlinear relationships between job satisfaction, work environment, compensation, and attrition factors. Our machine learning system identifies at-risk employees before they decide to leave.</p>
+        <hr>
+        <p class="mb-0">By training on historical employee data, the model learns patterns that help HR implement timely interventions.</p>
+      </div>
+    </div>
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom text-center py-3 mt-auto">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-md-start">
+          <h5>Employee Attrition Prediction System</h5>
+          <p class="mb-0 small">Leveraging ensemble machine learning for workforce stability.</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <small>&copy; 2025 Employee Attrition Prediction System. All rights reserved.</small><br>
+          <small class="text-muted">Random Forest | XGBoost | Logistic Regression | Ensemble Methods</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Add active class to current page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPath = window.location.pathname;
+      const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+      
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    });
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% extends "User/Userbase.html" %}
+
+{% block title %}Contact Admin - Employee Attrition Prediction{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h3 class="fw-bold mb-4" style="color:#1a3a5f;">
+        <i class="bi bi-chat-dots"></i> Contact Admin
+    </h3>
+
+    <!-- Add Query Form -->
+    <div class="card shadow-sm mb-4" style="border-radius: 0.75rem; border-top: 4px solid #4CAF50;">
+        <div class="card-header" style="
+            background: linear-gradient(90deg, #1a3a5f 0%, #2c3e50 100%);
+            color: #fff;
+        ">
+            <h5 class="mb-0"><i class="bi bi-question-circle me-2"></i>Submit Your Query</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('userqueries') }}">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="color:#1a3a5f;">Your Message</label>
+                    <textarea class="form-control" name="querytext" rows="3" required 
+                              placeholder="Describe your issue or question regarding employee attrition prediction..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success fw-bold">
+                    <i class="bi bi-send me-2"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Display Queries -->
+    <h5 class="fw-bold mb-3" style="color:#1a3a5f;">
+        <i class="bi bi-clock-history me-2"></i>Your Messages & Responses
+    </h5>
+
+    {% for q in queries %}
+    <div class="card mb-3 shadow-sm" style="border-radius: 0.75rem; border-left: 4px solid {% if q.replytext %}#4CAF50{% else %}#FFA726{% endif %};">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h6 class="fw-bold mb-0" style="color:#1a3a5f;">
+                    <i class="bi bi-chat-left-text me-2"></i>Your Query
+                </h6>
+                <small class="text-muted">{{ q.created_at }}</small>
+            </div>
+            
+            <p class="mb-3">{{ q.querytext }}</p>
+
+            {% if q.replytext %}
+            <div class="alert alert-success" style="background: #e8f5e9; border-left: 4px solid #4CAF50;">
+                <h6 class="fw-bold mb-2" style="color:#2E7D32;">
+                    <i class="bi bi-reply-fill me-2"></i>Admin Response
+                </h6>
+                <p class="mb-0">{{ q.replytext }}</p>
+            </div>
+            {% else %}
+            <div class="alert alert-warning" style="background: #fff3e0; border-left: 4px solid #FFA726;">
+                <i class="bi bi-clock me-2"></i>Awaiting response from administrator
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-4">
+        <i class="bi bi-inbox fs-1 text-muted mb-3 d-block"></i>
+        <p style="color:#6b7280;">No messages sent yet.</p>
+        <p class="text-muted small">Submit a query above to get assistance from the admin team.</p>
+    </div>
+    {% endfor %}
+
+</div>
+
+<style>
+    .btn-success {
+        background-color: #4CAF50 !important;
+        border-color: #4CAF50 !important;
+    }
+    
+    .btn-success:hover {
+        background-color: #388E3C !important;
+        border-color: #388E3C !important;
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 20px rgba(26, 58, 95, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+</style>
+{% endblock %}

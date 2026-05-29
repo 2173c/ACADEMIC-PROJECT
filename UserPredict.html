@@ -1,0 +1,55 @@
+{% extends "User/UserBase.html" %}
+{% block title %}Predict Attrition{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+<h2 class="mb-4">
+  <i class="bi bi-graph-up-arrow text-success me-2"></i>
+  Employee Attrition Prediction
+</h2>
+
+<form method="POST">
+<div class="row g-3">
+
+{% for field in feature_order %}
+
+  {% if field in dropdowns %}
+  <div class="col-md-4">
+    <label class="form-label">{{ field }}</label>
+    <select class="form-select" name="{{ field }}" required>
+      {% for val in dropdowns[field] %}
+      <option value="{{ val }}">{{ val }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% else %}
+  <div class="col-md-4">
+    <label class="form-label">{{ field }}</label>
+    <input type="number" class="form-control" name="{{ field }}" required>
+  </div>
+  {% endif %}
+
+{% endfor %}
+
+</div>
+
+<button class="btn btn-success mt-4">
+  <i class="bi bi-cpu me-1"></i> Predict Attrition
+</button>
+</form>
+
+{% if predictions %}
+<hr>
+<ul class="list-group mt-4">
+{% for model, result in predictions.items() %}
+<li class="list-group-item d-flex justify-content-between">
+  <strong>{{ model }}</strong>
+  <span>{{ result }}</span>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends 'User/Userbase.html' %}
+
+{% block title %}FAQs - Employee Attrition Prediction{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold mb-0" style="color: #1a3a5f;">
+                    <i class="bi bi-question-circle-fill me-2 text-primary"></i>Frequently Asked Questions
+                </h3>
+                <span class="badge bg-primary rounded-pill px-3 py-2">{{ faqs|length }} FAQs</span>
+            </div>
+
+            {% if msg %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>{{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+
+            <!-- FAQ Accordion -->
+            {% if faqs %}
+                <div class="accordion" id="faqAccordion">
+                    {% for faq in faqs %}
+                        <div class="card mb-3 border-0 shadow-sm" style="border-radius: 12px;">
+                            <div class="card-header bg-white" id="heading{{ loop.index }}" style="border-bottom: none; border-radius: 12px 12px 0 0;">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-link text-decoration-none w-100 text-start d-flex justify-content-between align-items-center p-3 collapsed" 
+                                            type="button" 
+                                            data-bs-toggle="collapse" 
+                                            data-bs-target="#collapse{{ loop.index }}" 
+                                            aria-expanded="false" 
+                                            aria-controls="collapse{{ loop.index }}"
+                                            style="color: #1a3a5f; font-weight: 600;">
+                                        <span>
+                                            <i class="bi bi-question-circle me-2" style="color: #4CAF50;"></i>
+                                            {{ faq.question }}
+                                        </span>
+                                        <i class="bi bi-chevron-down transition-rotate"></i>
+                                    </button>
+                                </h5>
+                            </div>
+
+                            <div id="collapse{{ loop.index }}" 
+                                 class="collapse" 
+                                 aria-labelledby="heading{{ loop.index }}" 
+                                 data-bs-parent="#faqAccordion">
+                                <div class="card-body pt-0">
+                                    <div class="d-flex align-items-start p-3" style="background: #f0f7ff; border-radius: 8px;">
+                                        <i class="bi bi-lightbulb-fill me-3 mt-1" style="color: #FFA726; font-size: 1.2rem;"></i>
+                                        <div>
+                                            <p class="mb-0" style="color: #2c3e50; line-height: 1.6;">
+                                                {{ faq.answer }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-question-circle fs-1 text-muted mb-3 d-block"></i>
+                    <p class="text-muted">No FAQs available at the moment.</p>
+                    <p class="small text-muted">Please check back later or contact admin for assistance.</p>
+                </div>
+            {% endif %}
+
+            <!-- Contact Support Card -->
+            <div class="card border-0 shadow-sm mt-4" style="border-radius: 12px; background: linear-gradient(135deg, #e8f5e9, #f0f7ff);">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-headset fs-1 mb-3" style="color: #1a3a5f;"></i>
+                    <h5 class="fw-bold mb-3" style="color: #1a3a5f;">Still Have Questions?</h5>
+                    <p class="mb-3" style="color: #555;">Can't find what you're looking for? Our support team is here to help.</p>
+                    <a href="{{ url_for('userqueries') }}" class="btn btn-success px-4">
+                        <i class="bi bi-chat-left-text me-2"></i>Contact Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Accordion styles */
+    .btn-link:hover {
+        background-color: #f8fafc;
+        border-radius: 8px;
+    }
+    
+    .btn-link:focus {
+        box-shadow: none;
+    }
+    
+    .transition-rotate {
+        transition: transform 0.3s ease;
+    }
+    
+    .btn-link[aria-expanded="true"] .transition-rotate {
+        transform: rotate(180deg);
+    }
+    
+    .btn-link[aria-expanded="true"] {
+        background-color: #f0f7ff !important;
+    }
+    
+    /* Search functionality */
+    #faqSearch:focus {
+        box-shadow: none;
+        border-color: #4CAF50;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .btn-link {
+            padding: 1rem !important;
+            font-size: 0.95rem;
+        }
+    }
+</style>
+
+<script>
+    // FAQ Search functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('faqSearch');
+        const clearButton = document.getElementById('clearSearch');
+        const accordionItems = document.querySelectorAll('.card');
+        
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            accordionItems.forEach(item => {
+                const question = item.querySelector('.btn-link').textContent.toLowerCase();
+                const answer = item.querySelector('.card-body')?.textContent.toLowerCase() || '';
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = '';
+                    // Expand matching items
+                    if (searchTerm && !item.querySelector('.collapse.show')) {
+                        const collapseButton = item.querySelector('.btn-link');
+                        const collapseId = collapseButton.getAttribute('data-bs-target');
+                        const collapseElement = document.querySelector(collapseId);
+                        new bootstrap.Collapse(collapseElement, { toggle: false }).show();
+                    }
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // Clear search
+        clearButton.addEventListener('click', function() {
+            searchInput.value = '';
+            accordionItems.forEach(item => {
+                item.style.display = '';
+            });
+            // Collapse all except first
+            const collapses = document.querySelectorAll('.collapse.show');
+            collapses.forEach((collapse, index) => {
+                if (index > 0) {
+                    new bootstrap.Collapse(collapse, { toggle: false }).hide();
+                }
+            });
+        });
+        
+        // Initialize first FAQ as expanded
+        const firstCollapse = document.querySelector('#collapse1 .collapse');
+        if (firstCollapse) {
+            new bootstrap.Collapse(firstCollapse, { toggle: false }).show();
+        }
+    });
+</script>
+{% endblock %}
